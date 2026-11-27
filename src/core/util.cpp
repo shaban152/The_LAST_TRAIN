@@ -2,14 +2,11 @@
 #include <iostream>
 using namespace std;
 
-// Primitive helper utilities, clamping, and screen control
-
 int clampInt(int val, int minVal, int maxVal) {
     if (val < minVal) return minVal;
     if (val > maxVal) return maxVal;
     return val;}
 
-// Private helper: is c a space, tab or line-ending character?
 static bool isSpaceChar(char c) {
     return c == ' ' || c == '\t' || c == '\r' || c == '\n';}
 
@@ -29,7 +26,6 @@ void trimWhitespace(char* str) {
     while (end >= start && isSpaceChar(str[end])){
         end--;}
 
-    // Shift the kept characters to the front of the buffer.
     int k = 0;
     for (int i = start; i <= end; i++) {
         str[k] = str[i];
@@ -55,6 +51,5 @@ void printHeader(const char* title) {
 }
 
 void clearScreen() {
-    // Portable and deterministic: no system("cls") / system("clear").
     for (int i = 0; i < 40; i++) cout <<endl;}
 // belloooo.
