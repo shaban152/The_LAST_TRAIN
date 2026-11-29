@@ -8,6 +8,8 @@
 
 using namespace std;
 
+
+
 static int findPos(const string& text, const string& sub, int start = 0) {
     if (sub.empty() || start < 0 || (int)text.size() < (int)sub.size()) {
         return -1;
@@ -128,7 +130,7 @@ bool loadBuildingMap(
         else if (findPos(hdr, "F2-R1") != -1) floor = 1;
         else if (findPos(hdr, "F1-R1") != -1) floor = 0;
 
-        if (floor != -1) {
+       if (floor != -1) {
             int p1 = findPos(hdr, "F");
             int p2 = findPos(hdr, "R2", p1 > 0 ? p1 : 0);
             int p3 = findPos(hdr, "R3", p2 > 0 ? p2 : 0);
@@ -136,46 +138,89 @@ bool loadBuildingMap(
 
             int starts[4] = {0, 20, 36, 52};
             int ends[4] = {20, 36, 52, 70};
+            int sep[3] = {18, 34, 50};
 
-            if (p2 != -1 && p3 != -1 && p4 != -1) {
+            // 1. Get exact vertical wall columns from the "+---" border above the header
+            bool foundBorders = false;
+            if (i > 0 && findPos(lines[i - 1], "+---") != -1) {
+                int plusPos[6];
+                int plusCount = 0;
+                for (int idx = 0; idx < (int)lines[i - 1].size() && plusCount < 6; idx++) {
+                    if (lines[i - 1][idx] == '+') {
+                        plusPos[plusCount++] = idx;
+                    }
+                }
+                if (plusCount == 5) {
+                    sep[0] = plusPos[1];
+                    sep[1] = plusPos[2];
+                    sep[2] = plusPos[3];
+                    starts[0] = plusPos[0];
+                    starts[1] = plusPos[1];
+                    starts[2] = plusPos[2];
+                    starts[3] = plusPos[3];
+                    ends[0] = plusPos[1];
+                    ends[1] = plusPos[2];
+                    ends[2] = plusPos[3];
+                    ends[3] = plusPos[4] + 1;
+                    foundBorders = true;
+                }
+            }
+
+            // 2. Fallback: search just left of the 'F' in "F<f>-R2/R3/R4" (p2 - 3)
+            if (!foundBorders && p2 != -1 && p3 != -1 && p4 != -1) {
+                int fCols[3] = {p2 - 3, p3 - 3, p4 - 3};
+                for (int c = 0; c < 3; c++) {
+                    int s = fCols[c] - 2;
+                    for (int k = fCols[c] - 1; k >= 0 && k >= fCols[c] - 4; k--) {
+                        char ch = hdr[k];
+                        if (ch == '|' || ch == 'D' || ch == 'W' || ch == 'L' || ch == '#') {
+                            s = k;
+                            break;
+                        }
+                    }
+                    sep[c] = s;
+                }
                 starts[0] = 0;
-                starts[1] = p2 - 1;
-                starts[2] = p3 - 1;
-                starts[3] = p4 - 1;
-
+                starts[1] = sep[0];
+                starts[2] = sep[1];
+                starts[3] = sep[2];
                 ends[0] = starts[1];
                 ends[1] = starts[2];
                 ends[2] = starts[3];
                 ends[3] = (int)hdr.size();
             }
 
-            int cols[3] = {starts[1] - 2, starts[2] - 2, starts[3] - 2};
-            for (int c = 0; c < ROOMS_PER_FLOOR - 1; c++) {
-                int col = cols[c];
-                char conn = ' ';
-                if (col >= 0 && col < (int)hdr.size()) {
-                    char ch = hdr[col];
-                    if (ch == 'D' || ch == 'W' || ch == 'L' || ch == '#') {
-                        conn = ch;
-                    } else if (col + 1 < (int)hdr.size() && ch == 'L' && hdr[col + 1] == '1') {
-                        conn = '1';
-                    }
-                }
-                horizontalConn[floor][c] = conn;
-            }
-
-            // Parse entities in the room rows right below the header line
-            for (int rline = i + 1; rline < count; rline++) {
+            // 3. Scan header AND room rows below it for connectors and entities
+            for (int rline = i; rline < count; rline++) {
                 string row = lines[rline];
-                if (findPos(row, "+---") != -1 || findPos(row, "F") != -1) {
+                if (rline > i && (findPos(row, "+---") != -1 || findPos(row, "-R1") != -1)) {
                     break;
                 }
-                for (int idx = 0; idx < (int)row.size(); idx++) {
-                    char ch = row[idx];
-                    if (isKnownEntitySymbol(ch)) {
-                        int room = getRoomIndexFromCol(idx, starts, ends);
-                        if (room != -1) {
-                            addEntityToRoom(roomEntities, entityCounts, floor, room, ch);
+
+                // Read horizontal connectors on the 3 wall columns
+                for (int c = 0; c < ROOMS_PER_FLOOR - 1; c++) {
+                    if (horizontalConn[floor][c] != ' ') {
+                        continue;
+                    }
+                    int col = sep[c];
+                    if (col >= 0 && col < (int)row.size()) {
+                        char ch = row[col];
+                        bool isLiftLabel = (ch == 'L' && col + 1 < (int)row.size() &&
+                                            (row[col + 1] == '1' || row[col + 1] == '2'));
+                        if (!isLiftLabel && (ch == 'D' || ch == 'W' || ch == 'L' || ch == '#')) {
+                            horizontalConn[floor][c] = ch;
+                        }
+                    }
+                }
+
+                if (rline > i) {
+                    for (int idx = 0; idx < (int)row.size(); idx++) {
+                        char ch = row[idx];
+                        if (isKnownEntitySymbol(ch)) {
+                            int room = getRoomIndexFromCol(idx, starts, ends);
+                            if (room != -1) {
+                                addEntityToRoom(roomEntities, entityCounts, floor, room, ch);
+                            }
                         }
                     }
                 }
@@ -282,13 +327,13 @@ bool validateStartingRoom(
     int startRoom,
     const char horizontalConn[NUM_FLOORS][ROOMS_PER_FLOOR - 1]
 ) {
-    (void)horizontalConn;
     if (startFloor < 1 || startFloor > NUM_FLOORS) {
         return false;
     }
     if (startRoom < 1 || startRoom > ROOMS_PER_FLOOR) {
         return false;
     }
+
     char noItems[MAX_INVENTORY_CAPACITY] = {0};
     bool visited[TOTAL_ROOMS] = {false};
     int queue[TOTAL_ROOMS];
@@ -300,60 +345,45 @@ bool validateStartingRoom(
     tail++;
     visited[startId] = true;
 
-    while (head < tail)
-    {
+    while (head < tail) {
         int cur = queue[head];
         head++;
         int cf = cur / ROOMS_PER_FLOOR + 1;
         int cr = cur % ROOMS_PER_FLOOR + 1;
-        for (int nb = 0; nb < TOTAL_ROOMS; nb++)
-        {
+
+        for (int nb = 0; nb < TOTAL_ROOMS; nb++) {
             int nf = nb / ROOMS_PER_FLOOR + 1;
             int nr = nb % ROOMS_PER_FLOOR + 1;
             char type = ' ';
-            if(!visited[nb] && isDirectlyConnected(cf, cr, nf, nr, horizontalConn, type) &&
-                canTraverse(nf, nr, type, noItems, 0, 0, false)){
+            if (!visited[nb] &&
+                isDirectlyConnected(cf, cr, nf, nr, horizontalConn, type) &&
+                canTraverse(nf, nr, type, noItems, 0, 0, false)) {
                 visited[nb] = true;
                 queue[tail] = nb;
-                tail++;}
+                tail++;
+            }
         }
     }
+
     return visited[1];
 }
 
-const char *getEntityName(char entitySymbol)
-{
-    if(entitySymbol == '<'){
-        return "Master Key";}
-    if(entitySymbol == ')'){
-        return "Energy Packs";}
-    if(entitySymbol == '\\'){
-        return "Emergency Toolkit";}
-    if(entitySymbol == '4'){
-        return "Clue Digit 4";}
-    if(entitySymbol == '*'){
-        return "Fuse";}
-    if(entitySymbol == '~'){
-        return "Cat";}
-    if(entitySymbol == ';'){
-        return "Control Panel";}
-    if(entitySymbol == '('){
-        return "Lift Pass";}
-    if(entitySymbol == '!'){
-        return "Injured Passenger";}
-    if(entitySymbol == '%'){
-        return "Medical Kit";}
-    if(entitySymbol == '$'){
-        return "Emergency Access Card";}
-    if(entitySymbol == '2'){
-        return "Clue Digit 2";}
-    if(entitySymbol == '7'){
-        return "Clue Digit 7";}
-    if(entitySymbol == '^'){
-        return "Cabinet / Train Key";}
-    if(entitySymbol == '@'){
-        return "Cat Carrier";}
-    if(entitySymbol == '&'){
-        return "Observation Token";}
+const char* getEntityName(char entitySymbol) {
+    if (entitySymbol == '<') return "Master Key";
+    if (entitySymbol == ')') return "Energy Packs";
+    if (entitySymbol == '\\') return "Emergency Toolkit";
+    if (entitySymbol == '4') return "Clue Digit 4";
+    if (entitySymbol == '*') return "Fuse";
+    if (entitySymbol == '~') return "Cat";
+    if (entitySymbol == ';') return "Control Panel";
+    if (entitySymbol == '(') return "Lift Pass";
+    if (entitySymbol == '!') return "Injured Passenger";
+    if (entitySymbol == '%') return "Medical Kit";
+    if (entitySymbol == '$') return "Emergency Access Card";
+    if (entitySymbol == '2') return "Clue Digit 2";
+    if (entitySymbol == '7') return "Clue Digit 7";
+    if (entitySymbol == '^') return "Cabinet / Train Key";
+    if (entitySymbol == '@') return "Cat Carrier";
+    if (entitySymbol == '&') return "Observation Token";
     return "Unknown Entity";
 }
