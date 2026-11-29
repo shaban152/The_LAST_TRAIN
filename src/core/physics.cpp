@@ -24,7 +24,7 @@ bool isDirectlyConnected(
         return false;
     }
 
-    // Horizontal movement between adjacent rooms on the same floor
+    
     if (fromf == tof && (tor == fromr + 1 || tor == fromr - 1)) {
         int fidx = fromf - 1;
         int cidx = (fromr < tor) ? (fromr - 1) : (tor - 1);
@@ -90,22 +90,20 @@ bool canTraverse(
         return false;
     }
 
-    // Solid wall blocks movement completely
+    
     if (conntype == '#') {
         return false;
     }
 
-    // Ordinary door, window, staircase, and Lift 1 can be traversed directly
+   
     if (conntype == 'D' || conntype == 'W' || conntype == 'S' || conntype == '1') {
         return true;
     }
 
-    // Locked door requires Master Key ('<') in inventory
     if (conntype == 'L') {
         return hasItem(inventory, invcount, '<');
     }
 
-    // Lift 2 requires operational lift (fuse installed + Lift Pass '(') OR emergency trips (> 0)
     if (conntype == '2') {
         if (lift2ok && hasItem(inventory, invcount, '(')) {
             return true;

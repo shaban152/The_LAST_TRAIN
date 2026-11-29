@@ -140,7 +140,7 @@ bool loadBuildingMap(
             int ends[4] = {20, 36, 52, 70};
             int sep[3] = {18, 34, 50};
 
-            // 1. Get exact vertical wall columns from the "+---" border above the header
+            
             bool foundBorders = false;
             if (i > 0 && findPos(lines[i - 1], "+---") != -1) {
                 int plusPos[6];
@@ -166,7 +166,6 @@ bool loadBuildingMap(
                 }
             }
 
-            // 2. Fallback: search just left of the 'F' in "F<f>-R2/R3/R4" (p2 - 3)
             if (!foundBorders && p2 != -1 && p3 != -1 && p4 != -1) {
                 int fCols[3] = {p2 - 3, p3 - 3, p4 - 3};
                 for (int c = 0; c < 3; c++) {
@@ -190,14 +189,13 @@ bool loadBuildingMap(
                 ends[3] = (int)hdr.size();
             }
 
-            // 3. Scan header AND room rows below it for connectors and entities
+            
             for (int rline = i; rline < count; rline++) {
                 string row = lines[rline];
                 if (rline > i && (findPos(row, "+---") != -1 || findPos(row, "-R1") != -1)) {
                     break;
                 }
 
-                // Read horizontal connectors on the 3 wall columns
                 for (int c = 0; c < ROOMS_PER_FLOOR - 1; c++) {
                     if (horizontalConn[floor][c] != ' ') {
                         continue;
