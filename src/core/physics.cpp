@@ -4,7 +4,6 @@
 
 using namespace std;
 
-// Movement validation and resource adjustments without structures
 
 bool isDirectlyConnected(
     int fromf,

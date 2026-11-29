@@ -1,13 +1,12 @@
 #include "level.h"
 #include "util.h"
+#include "physics.h"
 #include <iostream>
 #include <fstream>
 #include <string>
 #include <cctype>
 
 using namespace std;
-
-// Modular implementation using primitive arrays for map parsing and verification
 
 static int findPos(const string& text, const string& sub, int start = 0) {
     if (sub.empty() || start < 0 || (int)text.size() < (int)sub.size()) {
@@ -290,25 +289,71 @@ bool validateStartingRoom(
     if (startRoom < 1 || startRoom > ROOMS_PER_FLOOR) {
         return false;
     }
-    return true;
+    char noItems[MAX_INVENTORY_CAPACITY] = {0};
+    bool visited[TOTAL_ROOMS] = {false};
+    int queue[TOTAL_ROOMS];
+    int head = 0;
+    int tail = 0;
+
+    int startId = (startFloor - 1) * ROOMS_PER_FLOOR + (startRoom - 1);
+    queue[tail] = startId;
+    tail++;
+    visited[startId] = true;
+
+    while (head < tail)
+    {
+        int cur = queue[head];
+        head++;
+        int cf = cur / ROOMS_PER_FLOOR + 1;
+        int cr = cur % ROOMS_PER_FLOOR + 1;
+        for (int nb = 0; nb < TOTAL_ROOMS; nb++)
+        {
+            int nf = nb / ROOMS_PER_FLOOR + 1;
+            int nr = nb % ROOMS_PER_FLOOR + 1;
+            char type = ' ';
+            if(!visited[nb] && isDirectlyConnected(cf, cr, nf, nr, horizontalConn, type) &&
+                canTraverse(nf, nr, type, noItems, 0, 0, false)){
+                visited[nb] = true;
+                queue[tail] = nb;
+                tail++;}
+        }
+    }
+    return visited[1];
 }
 
-const char* getEntityName(char entitySymbol) {
-    if (entitySymbol == '<') return "Master Key";
-    if (entitySymbol == ')') return "Energy Packs";
-    if (entitySymbol == '\\') return "Emergency Toolkit";
-    if (entitySymbol == '4') return "Clue Digit 4";
-    if (entitySymbol == '*') return "Fuse";
-    if (entitySymbol == '~') return "Cat";
-    if (entitySymbol == ';') return "Control Panel";
-    if (entitySymbol == '(') return "Lift Pass";
-    if (entitySymbol == '!') return "Injured Passenger";
-    if (entitySymbol == '%') return "Medical Kit";
-    if (entitySymbol == '$') return "Emergency Access Card";
-    if (entitySymbol == '2') return "Clue Digit 2";
-    if (entitySymbol == '7') return "Clue Digit 7";
-    if (entitySymbol == '^') return "Cabinet / Train Key";
-    if (entitySymbol == '@') return "Cat Carrier";
-    if (entitySymbol == '&') return "Observation Token";
+const char *getEntityName(char entitySymbol)
+{
+    if(entitySymbol == '<'){
+        return "Master Key";}
+    if(entitySymbol == ')'){
+        return "Energy Packs";}
+    if(entitySymbol == '\\'){
+        return "Emergency Toolkit";}
+    if(entitySymbol == '4'){
+        return "Clue Digit 4";}
+    if(entitySymbol == '*'){
+        return "Fuse";}
+    if(entitySymbol == '~'){
+        return "Cat";}
+    if(entitySymbol == ';'){
+        return "Control Panel";}
+    if(entitySymbol == '('){
+        return "Lift Pass";}
+    if(entitySymbol == '!'){
+        return "Injured Passenger";}
+    if(entitySymbol == '%'){
+        return "Medical Kit";}
+    if(entitySymbol == '$'){
+        return "Emergency Access Card";}
+    if(entitySymbol == '2'){
+        return "Clue Digit 2";}
+    if(entitySymbol == '7'){
+        return "Clue Digit 7";}
+    if(entitySymbol == '^'){
+        return "Cabinet / Train Key";}
+    if(entitySymbol == '@'){
+        return "Cat Carrier";}
+    if(entitySymbol == '&'){
+        return "Observation Token";}
     return "Unknown Entity";
 }

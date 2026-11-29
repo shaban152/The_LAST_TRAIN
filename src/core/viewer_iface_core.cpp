@@ -4,53 +4,90 @@
 #include "util.h"
 #include <iostream>
 using namespace std;
-static const char* getRoomLabel(int flr, int rm) {
-    if (flr == 1) {
-        if (rm == 1) return "Entrance Lobby";
-        if (rm == 2) return "Reception";
-        if (rm == 3) return "Waiting Area";
-        if (rm == 4) return "Utility Room";
-    } else if (flr == 2) {
-        if (rm == 1) return "Lounge";
-        if (rm == 2) return "Archive";
-        if (rm == 3) return "Lab";
-        if (rm == 4) return "Meeting Room";
-    } else if (flr == 3) {
-        if (rm == 1) return "Stairwell Annex";
-        if (rm == 2) return "Security Vestibule";
-        if (rm == 3) return "Animal Room";
-        if (rm == 4) return "Control Room";
-    } else if (flr == 4) {
-        if (rm == 1) return "First Aid Station";
-        if (rm == 2) return "Medical Room";
-        if (rm == 3) return "Maintenance Corridor";
-        if (rm == 4) return "Office";
-    } else if (flr == 5) {
-        if (rm == 1) return "Security Room";
-        if (rm == 2) return "Train Boarding Platform";
-        if (rm == 3) return "Storage Room";
-        if (rm == 4) return "Observation Deck";
-    }
+static const char *getRoomLabel(int flr, int rm)
+{
+    if(flr == 1){
+        if(rm == 1){
+            return "Entrance Lobby";}
+        if(rm == 2){
+            return "Reception";}
+        if(rm == 3){
+            return "Waiting Area";}
+        if(rm == 4){
+            return "Utility Room";}}
+    else if(flr == 2){
+        if(rm == 1){
+            return "Lounge";}
+        if(rm == 2){
+            return "Archive";}
+        if(rm == 3){
+            return "Lab";}
+        if(rm == 4){
+            return "Meeting Room";}}
+    else if(flr == 3){
+        if(rm == 1){
+            return "Stairwell Annex";}
+        if(rm == 2){
+            return "Security Vestibule";}
+        if(rm == 3){
+            return "Animal Room";}
+        if(rm == 4){
+            return "Control Room";}}
+    else if(flr == 4){
+        if(rm == 1){
+            return "First Aid Station";}
+        if(rm == 2){
+            return "Medical Room";}
+        if(rm == 3){
+            return "Maintenance Corridor";}
+        if(rm == 4){
+            return "Office";}}
+    else if(flr == 5){
+        if(rm == 1){
+            return "Security Room";}
+        if(rm == 2){
+            return "Train Boarding Platform";}
+        if(rm == 3){
+            return "Storage Room";}
+        if(rm == 4){
+            return "Observation Deck";}}
     return "Unknown Room";
 }
 
-static const char* getSymbolLabel(char sym) {
-    if (sym == '<') return "Master Key";
-    if (sym == ')') return "Energy Packs";
-    if (sym == '\\') return "Emergency Toolkit";
-    if (sym == '4') return "Clue Digit 4";
-    if (sym == '*') return "Fuse";
-    if (sym == '~') return "Cat";
-    if (sym == ';') return "Control Panel";
-    if (sym == '(') return "Lift Pass";
-    if (sym == '!') return "Injured Passenger";
-    if (sym == '%') return "Medical Kit";
-    if (sym == '$') return "Emergency Access Card";
-    if (sym == '2') return "Clue Digit 2";
-    if (sym == '7') return "Clue Digit 7";
-    if (sym == '^') return "Cabinet / Train Key";
-    if (sym == '@') return "Cat Carrier";
-    if (sym == '&') return "Observation Token";
+static const char *getSymbolLabel(char sym)
+{
+    if(sym == '<'){
+        return "Master Key";}
+    if(sym == ')'){
+        return "Energy Packs";}
+    if(sym == '\\'){
+        return "Emergency Toolkit";}
+    if(sym == '4'){
+        return "Clue Digit 4";}
+    if(sym == '*'){
+        return "Fuse";}
+    if(sym == '~'){
+        return "Cat";}
+    if(sym == ';'){
+        return "Control Panel";}
+    if(sym == '('){
+        return "Lift Pass";}
+    if(sym == '!'){
+        return "Injured Passenger";}
+    if(sym == '%'){
+        return "Medical Kit";}
+    if(sym == '$'){
+        return "Emergency Access Card";}
+    if(sym == '2'){
+        return "Clue Digit 2";}
+    if(sym == '7'){
+        return "Clue Digit 7";}
+    if(sym == '^'){
+        return "Cabinet / Train Key";}
+    if(sym == '@'){
+        return "Cat Carrier";}
+    if(sym == '&'){
+        return "Observation Token";}
     return "Unknown Item";
 }
 
