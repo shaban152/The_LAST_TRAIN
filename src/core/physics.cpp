@@ -24,7 +24,7 @@ bool isDirectlyConnected(
         return false;
     }
 
-    // Horizontal movement between adjacent rooms on the same floor
+    // Horizontal movement between amne samne rooms on the same floor
     if (fromf == tof && (tor == fromr + 1 || tor == fromr - 1)) {
         int fidx = fromf - 1;
         int cidx = (fromr < tor) ? (fromr - 1) : (tor - 1);
@@ -65,7 +65,7 @@ bool isDirectlyConnected(
         return true;
     }
 
-    // Lift 2: connects F2-R4, F4-R4, and F5-R4 (bypasses Floor 3)
+    // Lift 2: connects F2-R4, F4-R4, and F5-R4 (gose thrhough Floor 3)
     bool fl2 = (fromf == 2 || fromf == 4 || fromf == 5) && fromr == 4;
     bool tl2 = (tof == 2 || tof == 4 || tof == 5) && tor == 4;
     if (fl2 && tl2 && (fromf != tof || fromr != tor)) {
@@ -95,7 +95,7 @@ bool canTraverse(
         return false;
     }
 
-    // Ordinary door, window, staircase, and Lift 1 can be traversed directly
+    // Ordinary door, window, staircase, and Lift 1 can be moved through directly
     if (conntype == 'D' || conntype == 'W' || conntype == 'S' || conntype == '1') {
         return true;
     }

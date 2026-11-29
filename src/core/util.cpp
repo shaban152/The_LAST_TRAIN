@@ -64,9 +64,7 @@ bool stringEquals(const char *a, const char *b)
 
 void printHeader(const char *title)
 {
-    cout << "\n===========================================\n";
-    cout << " " << title << endl;
-    cout << "===========================================\n";
+    cout << " " << title << endl;;
 }
 
 void clearScreen()
