@@ -1,0 +1,64 @@
+      THE LAST TRAIN - GAME SUMMARY
+Outcome: DEFEAT
+Final Score: 220
+Remaining Energy: 24
+Remaining Time: 0
+Objectives Status:
+  Objective 0: Completed
+  Objective 1: Completed
+  Objective 2: Completed
+  Objective 3: Completed
+  Objective 4: Completed
+  Objective 5: Completed
+  Objective 6: Completed
+  Objective 7: Completed
+  Objective 8: Completed
+  Objective 9: Completed
+  Objective 10: Completed
+  Objective 11: Completed
+  Objective 12: Incomplete
+  Objective 13: Incomplete
+  Objective 14: Incomplete
+  Objective 15: Completed
+
+----- SESSION AUDIT (39 commands) -----
+1. MOVE F1-R2 | REJECTED | Energy: 100 | Time: 50 | Score: 0
+2. TAKE KEY | OK | Energy: 99 | Time: 49 | Score: 10
+3. MOVE F2-R2 | OK | Energy: 95 | Time: 46 | Score: 10
+4. MOVE F2-R1 | OK | Energy: 93 | Time: 45 | Score: 10
+5. MOVE F3-R1 | OK | Energy: 91 | Time: 44 | Score: 10
+6. MOVE F3-R2 | OK | Energy: 89 | Time: 43 | Score: 10
+7. INSPECT | OK | Energy: 88 | Time: 42 | Score: 20
+8. TAKE FUSE | OK | Energy: 87 | Time: 41 | Score: 20
+9. MOVE F3-R3 | OK | Energy: 84 | Time: 39 | Score: 20
+10. MOVE F3-R4 | OK | Energy: 82 | Time: 38 | Score: 20
+11. USE FUSE | OK | Energy: 81 | Time: 37 | Score: 40
+12. TAKE PASS | OK | Energy: 80 | Time: 36 | Score: 60
+13. MOVE F3-R3 | OK | Energy: 78 | Time: 35 | Score: 60
+14. MOVE F3-R2 | OK | Energy: 75 | Time: 33 | Score: 60
+15. MOVE F3-R1 | OK | Energy: 73 | Time: 32 | Score: 60
+16. MOVE F2-R1 | OK | Energy: 71 | Time: 31 | Score: 60
+17. MOVE F2-R2 | OK | Energy: 69 | Time: 30 | Score: 60
+18. MOVE F2-R3 | OK | Energy: 65 | Time: 27 | Score: 60
+19. MOVE F2-R4 | OK | Energy: 63 | Time: 26 | Score: 60
+20. MOVE F4-R4 | OK | Energy: 59 | Time: 23 | Score: 60
+21. MOVE F4-R3 | OK | Energy: 57 | Time: 22 | Score: 60
+22. INSPECT | OK | Energy: 56 | Time: 21 | Score: 70
+23. MOVE F4-R4 | OK | Energy: 54 | Time: 20 | Score: 70
+24. MOVE F5-R5 | REJECTED | Energy: 54 | Time: 20 | Score: 70
+25. MOVE F5-R4 | OK | Energy: 50 | Time: 17 | Score: 70
+26. MOVE F5-R3 | OK | Energy: 47 | Time: 15 | Score: 70
+27. TAKE CARRIER | OK | Energy: 46 | Time: 14 | Score: 70
+28. MOVE F5-R2 | OK | Energy: 44 | Time: 13 | Score: 70
+29. MOVE F5-R1 | OK | Energy: 42 | Time: 12 | Score: 70
+30. INSPECT | OK | Energy: 41 | Time: 11 | Score: 80
+31. UNLOCK 427 | OK | Energy: 40 | Time: 10 | Score: 120
+32. MOVE F4-R1 | OK | Energy: 38 | Time: 9 | Score: 120
+33. MOVE F4-R2 | OK | Energy: 35 | Time: 7 | Score: 120
+34. TAKE MEDKIT | OK | Energy: 34 | Time: 6 | Score: 120
+35. MOVE F4-R1 | OK | Energy: 31 | Time: 4 | Score: 120
+36. USE MEDKIT | OK | Energy: 30 | Time: 3 | Score: 220
+37. MOVE F5-R1 | OK | Energy: 28 | Time: 2 | Score: 220
+38. MOVE F5-R2 | OK | Energy: 26 | Time: 1 | Score: 220
+39. MOVE F5-R3 | OK | Energy: 24 | Time: 0 | Score: 220
+===== END OF REPORT =====
